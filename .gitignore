@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+.venv-win/
+week*/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime logs, databases, and backups
+logs/
+data/*.db
+data/*.csv
+backups/*.tar.gz
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
