@@ -1,29 +1,37 @@
-# IoT Architecture & Protocols Lab
+# 🌐 IoT Architecture & Protocols Lab
 
-End-to-end IoT simulation and edge-gateway lab covering GPIO/sensors, UART, MQTT telemetry, SQLite persistence, hysteresis fan control with energy metering, MQTT authentication, and a live web dashboard.
+An end-to-end IoT simulation and edge-gateway lab: GPIO/sensor simulation, UART, MQTT telemetry, SQLite persistence, hysteresis fan control with energy metering, authenticated MQTT, and a live web dashboard — all launchable with one click on Windows.
 
-## Quick Start (One-Click on Windows)
+## ✨ Highlights
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/7efnawi/IOT-.git
-   cd IOT-
-   ```
-2. Double-click **`run_all.bat`** (or run `run_all.bat` from Command Prompt).
+- **Full device-to-dashboard path** — simulated ESP32 publishes telemetry over MQTT → gateway validates → SQLite logger persists → live dashboard displays
+- **Edge control loop** — hysteresis thermostat logic (fan ON ≥ 28°C, OFF < 26°C) with INA219 energy metering to CSV
+- **Secured MQTT** — authenticated publishers/controllers with per-client credentials, after starting unauthenticated in earlier weeks
+- **Hardware, simulated and real** — mock GPIO/I2C/SPI sensors in Python, plus a real ESP32 + DHT22 Arduino sketch
+- **Zero-setup fallback** — built-in local MQTT broker and dashboard if Mosquitto/Node-RED aren't installed
 
-What `run_all.bat` does automatically:
-- Creates a Python virtual environment (`.venv-win`) if it doesn't exist.
-- Installs all dependencies from `requirements.txt`.
-- Runs the one-shot gateway & hardware simulations (`status-app`, `week2`, `week5`).
-- Starts a built-in local MQTT broker on `127.0.0.1:1883` if Mosquitto isn't already running.
-- Launches the live MQTT pipeline (`mqtt_monitor`, `mqtt_to_sqlite`, `secure_edge_controller`, `secure_esp32`).
-- Opens the live dashboard in Google Chrome (Node-RED at `http://127.0.0.1:1880/dashboard/page1` if Node-RED is available in WSL, or the built-in dashboard at `http://127.0.0.1:8080`).
+## 🛠 Tech Stack
 
-> **Prerequisite:** Python 3.10+ installed on Windows (`python` or `py` in PATH).
+Python · MQTT (Mosquitto / built-in broker) · SQLite · Node-RED · ESP32 (Arduino) · UART / GPIO / I2C / SPI simulation
 
----
+## 🚀 Quick Start (One-Click on Windows)
 
-## Project Structure
+**Prerequisite:** Python 3.10+ on Windows (`python` or `py` in PATH).
+
+```bash
+git clone https://github.com/7efnawi/IOT-.git
+cd IOT-
+```
+
+Then double-click **`run_all.bat`** (or run it from Command Prompt). It automatically:
+
+- Creates a Python virtual environment (`.venv-win`) and installs `requirements.txt`
+- Runs the one-shot gateway & hardware simulations (`status-app`, `week2`, `week5`)
+- Starts a built-in local MQTT broker on `127.0.0.1:1883` if Mosquitto isn't already running
+- Launches the live MQTT pipeline (`mqtt_monitor`, `mqtt_to_sqlite`, `secure_edge_controller`, `secure_esp32`)
+- Opens the live dashboard in Chrome — Node-RED at `http://127.0.0.1:1880/dashboard/page1` if available in WSL, otherwise the built-in dashboard at `http://127.0.0.1:8080`
+
+## 📁 Project Structure
 
 ```text
 ├── run_all.bat                  # One-click Windows setup & launcher
@@ -56,9 +64,15 @@ What `run_all.bat` does automatically:
 └── docs/                        # Node-RED flow & dashboard screenshots
 ```
 
----
+## 📡 MQTT Topics
 
-## MQTT Topics & Default Credentials
+- **Telemetry:** `campus/lab/esp32-01/telemetry`
+- **Fan actuator state:** `campus/lab/actuator/fan/state`
+- **Energy telemetry:** `campus/lab/energy`
+
+## 🔐 Lab Credentials (local simulation only)
+
+Default credentials for the local broker, as configured in the week6 scripts — for the local lab setup only, not for any real deployment:
 
 | Component | Client ID | Username | Password |
 |---|---|---|---|
@@ -66,7 +80,3 @@ What `run_all.bat` does automatically:
 | Gateway Monitor (`week3/mqtt_monitor.py`) | `pi-gateway-monitor` | `pi_gateway` | `EdgePass123` |
 | SQLite Logger (`week4/mqtt_to_sqlite.py`) | `pi-sqlite-logger` | `pi_gateway` | `EdgePass123` |
 | Edge Controller (`week6/secure_edge_controller.py`) | `pi-edge-controller` | `pi_gateway` | `EdgePass123` |
-
-- **Telemetry:** `campus/lab/esp32-01/telemetry`
-- **Fan Actuator State:** `campus/lab/actuator/fan/state`
-- **Energy Telemetry:** `campus/lab/energy`
